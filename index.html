@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美商如新直銷制度三大核心（含收入模擬器）</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Noto Sans TC 與 Inter 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a5f',
+                            900: '#0f2540',
+                        },
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂滑桿樣式 */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 9999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #0d9488;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #0d9488;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
+        }
+        input[type="range"]:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        input[type="range"]:disabled::-webkit-slider-thumb {
+            background: #94a3b8;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* 切換動畫 */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-panel {
+            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 積木方塊動畫 */
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            70% { transform: scale(1.06); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .block-item {
+            animation: popIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- 頂部標題區 -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-teal-700 text-white">
+        <!-- 裝飾背景圓 -->
+        <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-teal-400/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-sky-300/15 blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 text-center">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs sm:text-sm font-medium text-teal-100 backdrop-blur-sm border border-white/15 mb-4">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                互動式制度概念圖解・含模擬收入計算機
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+                美商如新直銷制度三大核心
+                <span class="mt-2 block text-xl sm:text-2xl font-semibold text-teal-200 tracking-wide">
+                    分享 Share・建構 Build・領導 Lead
+                </span>
+            </h1>
+            <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-slate-200 leading-relaxed">
+                用「自己開店」的比喻與即時收入模擬器，10 秒看懂從入門到帶團隊的三個階段
+            </p>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 space-y-14">
+
+        <!-- 區塊一：三大核心互動階段切換器 -->
+        <section aria-labelledby="section-stages">
+            <div class="text-center mb-8">
+                <h2 id="section-stages" class="text-2xl font-bold text-navy-900">1. 三大核心互動階段切換器</h2>
+                <p class="mt-1.5 text-sm sm:text-base text-slate-600">點擊下方任一卡片，查看該階段的核心比喻、適合對象、收入來源與晉升轉折點</p>
+            </div>
+
+            <!-- 步驟卡片列 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6">
+                <!-- 階段 1：分享 -->
+                <button type="button" onclick="selectStage(1)" id="stage-card-1"
+                    class="stage-card group relative flex flex-col items-start text-left rounded-2xl p-6 transition-all duration-200 border-2 bg-white border-teal-500 shadow-lg shadow-teal-500/10 focus:outline-none">
+                    <div class="flex w-full items-center justify-between mb-3">
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-600 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                            </svg>
+                        </span>
+                        <span class="rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold text-teal-800">日結</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900">1. 分享 Share</h3>
+                    <p class="text-sm font-medium text-teal-700 mt-0.5">身分：品牌會員</p>
+                    <p class="text-xs text-slate-500 mt-2">就像「兼職推薦好物」，不用囤貨、門檻低</p>
+                </button>
+
+                <!-- 階段 2：建構 -->
+                <button type="button" onclick="selectStage(2)" id="stage-card-2"
+                    class="stage-card group relative flex flex-col items-start text-left rounded-2xl p-6 transition-all duration-200 border-2 bg-white border-slate-200 hover:border-teal-300 shadow-sm focus:outline-none">
+                    <div class="flex w-full items-center justify-between mb-3">
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                        </span>
+                        <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800">週結</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900">2. 建構 Build</h3>
+                    <p class="text-sm font-medium text-sky-700 mt-0.5">身分：品牌代表 (BR)</p>
+                    <p class="text-xs text-slate-500 mt-2">就像「自己開一間店」，累積 500 分區塊</p>
+                </button>
+
+                <!-- 階段 3：領導 -->
+                <button type="button" onclick="selectStage(3)" id="stage-card-3"
+                    class="stage-card group relative flex flex-col items-start text-left rounded-2xl p-6 transition-all duration-200 border-2 bg-white border-slate-200 hover:border-teal-300 shadow-sm focus:outline-none">
+                    <div class="flex w-full items-center justify-between mb-3">
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-navy-800/10 text-navy-800 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </span>
+                        <span class="rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold text-navy-900">月結</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900">3. 領導 Lead</h3>
+                    <p class="text-sm font-medium text-navy-800 mt-0.5">身分：品牌大使 (BA)</p>
+                    <p class="text-xs text-slate-500 mt-2">就像「開放加盟當總部」，培養夥伴獨立</p>
+                </button>
+            </div>
+
+            <!-- 階段詳細說明面板（動態更新） -->
+            <div id="stage-detail-panel" class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8 animate-panel">
+                <!-- 由 JS 渲染內容 -->
+            </div>
+        </section>
+
+        <!-- 區塊二：進階流程與角色模擬器 -->
+        <section aria-labelledby="section-simulator" class="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden">
+            <div class="bg-gradient-to-r from-navy-900 to-teal-700 px-6 py-5 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 id="section-simulator" class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                        <svg class="w-6 h-6 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                        </svg>
+                        2. 進階流程與角色模擬器
+                    </h2>
+                    <p class="text-xs sm:text-sm text-teal-100 mt-1">切換 BR 考核資格與調整業績積分，即時觀察當前階段、500 分積木區塊與獎金解鎖狀態</p>
+                </div>
+                <span class="self-start sm:self-auto rounded-full bg-white/15 px-3 py-1 text-xs text-white border border-white/20">
+                    與下方收入模擬器連動
+                </span>
+            </div>
+
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- 左側：控制項 -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- 控制 1：是否完成 BR 考核 -->
+                    <div class="flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200 p-4">
+                        <div>
+                            <p class="text-sm font-semibold text-navy-900">是否完成「品牌代表 (BR)」考核？</p>
+                            <p class="text-xs text-slate-500 mt-0.5">開啟後才能解鎖「建構」與「領導」階段與獎金</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0 ml-4">
+                            <input type="checkbox" id="sim-br" class="sr-only peer" onchange="syncFromRoleSimulator()">
+                            <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+                        </label>
+                    </div>
+
+                    <!-- 控制 2：個人／小組業績積分 (SV) -->
+                    <div id="sv-control-wrap" class="transition-opacity duration-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="sim-sv" class="text-sm font-semibold text-navy-900">
+                                個人／小組業績積分 (SV)
+                                <span class="text-xs font-normal text-slate-500 ml-1">(每 500 分 = 1 區塊)</span>
+                            </label>
+                            <span class="rounded-lg bg-sky-50 px-2.5 py-0.5 text-sm font-bold text-sky-700" id="val-sv">2,000 SV (4 區塊)</span>
+                        </div>
+                        <input id="sim-sv" type="range" min="0" max="8000" step="500" value="2000" class="w-full" oninput="syncFromRoleSimulator()">
+                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                            <span>0 SV</span>
+                            <span>4,000 SV (8 區塊)</span>
+                            <span>8,000 SV (16 區塊)</span>
+                        </div>
+                    </div>
+
+                    <!-- 控制 3：培養獨立 BR 夥伴數 -->
+                    <div id="leader-control-wrap" class="transition-opacity duration-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="sim-partners" class="text-sm font-semibold text-navy-900">培養獨立品牌代表 (BR) 夥伴數</label>
+                            <span class="rounded-lg bg-slate-100 px-2.5 py-0.5 text-sm font-bold text-navy-900" id="val-partners">0 位</span>
+                        </div>
+                        <input id="sim-partners" type="range" min="0" max="6" value="0" class="w-full" oninput="syncFromRoleSimulator()">
+                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                            <span>0 位</span>
+                            <span>3 位</span>
+                            <span>6 位</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：即時結果面板 -->
+                <div class="lg:col-span-6 flex flex-col justify-between rounded-2xl bg-slate-50 border border-slate-200 p-6 space-y-6">
+                    <!-- 當前階段顯示 -->
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">目前模擬階段</p>
+                        <div class="mt-2 flex items-center gap-3">
+                            <span id="sim-stage-badge" class="inline-flex items-center rounded-full px-3.5 py-1 text-sm font-bold bg-teal-100 text-teal-800">
+                                1. 分享 Share
+                            </span>
+                            <span id="sim-role-text" class="text-sm font-medium text-slate-700">品牌會員</span>
+                        </div>
+                        <p id="sim-desc" class="mt-2 text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+
+                    <!-- 三階段進度指示條 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                            <span id="step-label-1" class="text-teal-700">分享</span>
+                            <span id="step-label-2" class="text-slate-400">建構 (BR)</span>
+                            <span id="step-label-3" class="text-slate-400">領導 (BA)</span>
+                        </div>
+                        <div class="h-2.5 w-full rounded-full bg-slate-200 overflow-hidden">
+                            <div id="sim-progress-bar" class="h-full rounded-full bg-gradient-to-r from-teal-500 to-navy-800 transition-all duration-300" style="width: 33%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- 500 分業績積木視覺化 -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <p class="text-xs font-semibold text-slate-600">小組建構業績積木（每塊 = 500 SV）</p>
+                            <span id="sim-blocks-hint" class="text-xs text-slate-500"></span>
+                        </div>
+                        <div id="sim-blocks-grid" class="flex flex-wrap gap-2 min-h-[42px] p-3 rounded-xl bg-white border border-slate-200">
+                            <!-- 由 JS 產生積木方塊 -->
+                        </div>
+                    </div>
+
+                    <!-- 已解鎖獎金類型徽章 -->
+                    <div>
+                        <p class="text-xs font-semibold text-slate-600 mb-2">目前已解鎖的獎金類型徽章</p>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div id="bonus-share" class="rounded-xl p-2.5 text-center border transition-all duration-200">
+                                <p class="text-xs font-bold">分享獎金</p>
+                                <p class="text-[11px] mt-0.5">日結</p>
+                            </div>
+                            <div id="bonus-build" class="rounded-xl p-2.5 text-center border transition-all duration-200">
+                                <p class="text-xs font-bold">建構獎金</p>
+                                <p class="text-[11px] mt-0.5">週結</p>
+                            </div>
+                            <div id="bonus-lead" class="rounded-xl p-2.5 text-center border transition-all duration-200">
+                                <p class="text-xs font-bold">領導獎金</p>
+                                <p class="text-[11px] mt-0.5">月結</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊三：互動式「模擬收入計算機」 -->
+        <section aria-labelledby="section-income" class="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden">
+            <div class="bg-gradient-to-r from-teal-700 via-teal-600 to-navy-800 px-6 py-5 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h2 id="section-income" class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                            <svg class="w-6 h-6 text-teal-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            3. 互動式「模擬收入計算機」
+                        </h2>
+                        <p class="text-xs sm:text-sm text-teal-100 mt-1">即時試算三階段獎金結構差異，可一鍵套用常見情境或手動微調滑桿</p>
+                    </div>
+                    <!-- 一鍵情境按鈕群 -->
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="applyScenario('starter')" id="btn-scenario-starter"
+                            class="scenario-btn rounded-xl px-3.5 py-2 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-all">
+                            新手兼職分享
+                        </button>
+                        <button type="button" onclick="applyScenario('br')" id="btn-scenario-br"
+                            class="scenario-btn rounded-xl px-3.5 py-2 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-all">
+                            全職經營 BR 小組
+                        </button>
+                        <button type="button" onclick="applyScenario('ba')" id="btn-scenario-ba"
+                            class="scenario-btn rounded-xl px-3.5 py-2 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-all">
+                            穩定帶隊 BA 領袖
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+                <!-- 預估月總收入與結構占比橫向長條圖 -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">預估月總收入（概念示範）</p>
+                            <p id="inc-total-display" class="text-3xl sm:text-4xl font-bold text-navy-900 mt-1 tracking-tight">NT$ 0</p>
+                        </div>
+                        <div class="text-xs text-slate-500">
+                            SV 換算匯率設定：
+                            <span class="font-bold text-teal-700" id="inc-fx-badge">1 SV ≈ NT$ 30</span>
+                        </div>
+                    </div>
+
+                    <!-- 橫向堆疊占比長條圖 -->
+                    <div class="w-full h-5 rounded-full bg-slate-200 overflow-hidden flex shadow-inner">
+                        <div id="bar-share" class="h-full bg-teal-500 transition-all duration-300" style="width: 0%;" title="分享獎金占比"></div>
+                        <div id="bar-build" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%;" title="建構獎金占比"></div>
+                        <div id="bar-lead" class="h-full bg-navy-800 transition-all duration-300" style="width: 0%;" title="領導獎金占比"></div>
+                    </div>
+                    <div class="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-slate-600">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="h-2.5 w-2.5 rounded-full bg-teal-500"></span>
+                            分享獎金 <strong id="pct-share" class="text-slate-800">0%</strong>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="h-2.5 w-2.5 rounded-full bg-sky-500"></span>
+                            建構獎金 <strong id="pct-build" class="text-slate-800">0%</strong>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="h-2.5 w-2.5 rounded-full bg-navy-800"></span>
+                            領導獎金 <strong id="pct-lead" class="text-slate-800">0%</strong>
+                        </span>
+                    </div>
+
+                    <!-- 四張獎金明細卡片 -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+                        <div class="rounded-xl bg-white border border-teal-200 p-4 shadow-sm">
+                            <p class="text-xs font-semibold text-teal-700">階段 1：分享獎金</p>
+                            <p id="card-share-amt" class="text-lg sm:text-xl font-bold text-navy-900 mt-1">NT$ 0</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">日結・直接推薦</p>
+                        </div>
+                        <div class="rounded-xl bg-white border border-sky-200 p-4 shadow-sm">
+                            <p class="text-xs font-semibold text-sky-700">階段 2：建構獎金</p>
+                            <p id="card-build-amt" class="text-lg sm:text-xl font-bold text-navy-900 mt-1">NT$ 0</p>
+                            <p id="card-build-sub" class="text-[11px] text-slate-500 mt-0.5">週結・需 BR 資格</p>
+                        </div>
+                        <div class="rounded-xl bg-white border border-slate-300 p-4 shadow-sm">
+                            <p class="text-xs font-semibold text-navy-800">階段 3：領導獎金</p>
+                            <p id="card-lead-amt" class="text-lg sm:text-xl font-bold text-navy-900 mt-1">NT$ 0</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">月結・需 BR + 培養 BR</p>
+                        </div>
+                        <div class="rounded-xl bg-gradient-to-br from-navy-900 to-teal-700 p-4 text-white shadow-sm">
+                            <p class="text-xs font-semibold text-teal-200">合計月預估收入</p>
+                            <p id="card-total-amt" class="text-lg sm:text-xl font-bold mt-1">NT$ 0</p>
+                            <p class="text-[11px] text-teal-100 mt-0.5">三階段加總示範</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 三大階段輸入滑桿區 -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- 輸入卡 1：分享獎金 -->
+                    <div class="rounded-2xl border border-teal-100 bg-teal-50/30 p-5 space-y-5">
+                        <div class="flex items-center justify-between border-b border-teal-100 pb-3">
+                            <h3 class="text-sm font-bold text-teal-800">階段 1：分享獎金（日結）</h3>
+                            <span class="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800">免 BR 即可領</span>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <label for="inc-sales" class="text-slate-700">直接推薦銷售額 (NT$)</label>
+                                <span id="val-inc-sales" class="text-teal-700 font-bold">NT$ 30,000</span>
+                            </div>
+                            <input id="inc-sales" type="range" min="0" max="200000" step="5000" value="30000" class="w-full" oninput="updateIncomeCalculator()">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>$0</span>
+                                <span>$100k</span>
+                                <span>$200k</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <label for="inc-share-rate" class="text-slate-700">分享獎金比例 (%)</label>
+                                <span id="val-inc-share-rate" class="text-teal-700 font-bold">10%</span>
+                            </div>
+                            <input id="inc-share-rate" type="range" min="5" max="15" step="1" value="10" class="w-full" oninput="updateIncomeCalculator()">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>5%</span>
+                                <span>10%</span>
+                                <span>15%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 輸入卡 2：建構獎金 -->
+                    <div id="inc-card-build" class="rounded-2xl border border-sky-100 bg-sky-50/30 p-5 space-y-5 transition-opacity duration-200">
+                        <div class="flex items-center justify-between border-b border-sky-100 pb-3">
+                            <h3 class="text-sm font-bold text-sky-800">階段 2：建構獎金（週結）</h3>
+                            <span id="badge-br-status" class="rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">未開啟 BR</span>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <label for="inc-blocks" class="text-slate-700">每月建構區塊數 (1 區塊=500 SV)</label>
+                                <span id="val-inc-blocks" class="text-sky-700 font-bold">4 區塊</span>
+                            </div>
+                            <input id="inc-blocks" type="range" min="0" max="16" step="1" value="4" class="w-full" oninput="syncBlocksToRoleAndCalc()">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>0 區塊</span>
+                                <span>8 區塊</span>
+                                <span>16 區塊</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <label for="inc-fx" class="text-slate-700">SV 換算台幣匯率 (NT$/SV)</label>
+                                <span id="val-inc-fx" class="text-sky-700 font-bold">NT$ 30</span>
+                            </div>
+                            <input id="inc-fx" type="range" min="20" max="40" step="1" value="30" class="w-full" oninput="updateIncomeCalculator()">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>$20</span>
+                                <span>$30 (預設)</span>
+                                <span>$40</span>
+                            </div>
+                        </div>
+
+                        <!-- 可展開檢視示範公式 -->
+                        <details class="rounded-xl bg-white/80 border border-sky-200/70 p-3 text-xs text-slate-600">
+                            <summary class="cursor-pointer font-semibold text-sky-800 select-none">展開檢視階梯制示範公式</summary>
+                            <ul class="mt-2 space-y-1 list-disc list-inside leading-relaxed">
+                                <li>第 1–4 區塊（500 SV/塊）：示範比例 <strong>5% – 10%</strong>（依序遞增）</li>
+                                <li>第 5–8 區塊（500 SV/塊）：示範比例 <strong>15% – 25%</strong></li>
+                                <li>第 9–16 區塊（500 SV/塊）：示範比例 <strong>30% – 35%</strong></li>
+                                <li>單塊示範獎金 = 500 SV × 匯率 × 該塊比例</li>
+                            </ul>
+                        </details>
+                    </div>
+
+                    <!-- 輸入卡 3：領導獎金 -->
+                    <div id="inc-card-lead" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-5 transition-opacity duration-200">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h3 class="text-sm font-bold text-navy-900">階段 3：領導獎金（月結）</h3>
+                            <span id="badge-lead-status" class="rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">未達門檻</span>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <label for="inc-br-count" class="text-slate-700">培養直屬品牌代表 (BR) 人數</label>
+                                <span id="val-inc-br-count" class="text-navy-900 font-bold">0 人</span>
+                            </div>
+                            <input id="inc-br-count" type="range" min="0" max="6" step="1" value="0" class="w-full" oninput="syncPartnersToRoleAndCalc()">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>0 人</span>
+                                <span>3 人</span>
+                                <span>6 人</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <label for="inc-team-sv" class="text-slate-700">每位 BR 團隊平均月業績 (SV)</label>
+                                <span id="val-inc-team-sv" class="text-navy-900 font-bold">3,000 SV</span>
+                            </div>
+                            <input id="inc-team-sv" type="range" min="1000" max="10000" step="500" value="3000" class="w-full" oninput="updateIncomeCalculator()">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>1,000</span>
+                                <span>5,500</span>
+                                <span>10,000</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <label for="inc-lead-rate" class="text-slate-700">領導獎金示範比例 (%)</label>
+                                <span id="val-inc-lead-rate" class="text-navy-900 font-bold">5%</span>
+                            </div>
+                            <input id="inc-lead-rate" type="range" min="1" max="10" step="0.5" value="5" class="w-full" oninput="updateIncomeCalculator()">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>1%</span>
+                                <span>5% (預設)</span>
+                                <span>10%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 醒目的教學試算聲明 -->
+                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 sm:p-5 flex items-start gap-3">
+                    <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    <div class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                        <strong class="font-bold">教學試算聲明：</strong>
+                        此計算機僅為概念演示，協助理解「分享・建構・領導」三種獎金的結構差異；實際積分換算、階梯比例、合格門檻與稅務規定，請以<strong>美商如新台灣官方最新公告的 Velocity 業務政策</strong>為準。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊四：「自己開店」一鍵對照表與總結 -->
+        <section aria-labelledby="section-table">
+            <div class="text-center mb-6">
+                <h2 id="section-table" class="text-2xl font-bold text-navy-900">4. 一鍵對照表：「自己開店」比喻總覽</h2>
+                <p class="mt-1.5 text-sm sm:text-base text-slate-600">用最生活化的方式，一眼比較三個階段的差異</p>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-200 text-left">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="px-5 py-3.5 text-xs sm:text-sm font-bold text-navy-900 whitespace-nowrap">階段與身分</th>
+                                <th class="px-5 py-3.5 text-xs sm:text-sm font-bold text-navy-900 whitespace-nowrap">開店比喻</th>
+                                <th class="px-5 py-3.5 text-xs sm:text-sm font-bold text-navy-900 min-w-[220px]">你在做什麼</th>
+                                <th class="px-5 py-3.5 text-xs sm:text-sm font-bold text-navy-900 whitespace-nowrap">賺什麼錢</th>
+                                <th class="px-5 py-3.5 text-xs sm:text-sm font-bold text-navy-900 whitespace-nowrap">領取頻率</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm">
+                            <tr class="hover:bg-teal-50/40 transition-colors">
+                                <td class="px-5 py-4 whitespace-nowrap">
+                                    <p class="font-bold text-teal-800">1. 分享 Share</p>
+                                    <p class="text-xs text-slate-500">品牌會員</p>
+                                </td>
+                                <td class="px-5 py-4 font-semibold text-slate-800 whitespace-nowrap">兼職推薦好物</td>
+                                <td class="px-5 py-4 text-slate-600">覺得好用就分享給朋友，有人透過你下單就賺推薦費（不用囤貨）</td>
+                                <td class="px-5 py-4 font-medium text-navy-900 whitespace-nowrap">分享獎金</td>
+                                <td class="px-5 py-4 whitespace-nowrap">
+                                    <span class="inline-flex rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-semibold text-teal-800">日結（最快）</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-sky-50/40 transition-colors">
+                                <td class="px-5 py-4 whitespace-nowrap">
+                                    <p class="font-bold text-sky-800">2. 建構 Build</p>
+                                    <p class="text-xs text-slate-500">品牌代表 (BR)</p>
+                                </td>
+                                <td class="px-5 py-4 font-semibold text-slate-800 whitespace-nowrap">自己開一間店</td>
+                                <td class="px-5 py-4 text-slate-600">完成考核後，累積自己＋顧客＋小組總業績（每 500 分 = 1 區塊）</td>
+                                <td class="px-5 py-4 font-medium text-navy-900 whitespace-nowrap">建構獎金</td>
+                                <td class="px-5 py-4 whitespace-nowrap">
+                                    <span class="inline-flex rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-800">週結</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-5 py-4 whitespace-nowrap">
+                                    <p class="font-bold text-navy-900">3. 領導 Lead</p>
+                                    <p class="text-xs text-slate-500">品牌大使 (BA)</p>
+                                </td>
+                                <td class="px-5 py-4 font-semibold text-slate-800 whitespace-nowrap">開放加盟當總部</td>
+                                <td class="px-5 py-4 text-slate-600">把經驗教給夥伴，幫他也開出一間獨立的店（成為 BR），協助複製成功</td>
+                                <td class="px-5 py-4 font-medium text-navy-900 whitespace-nowrap">領導獎金</td>
+                                <td class="px-5 py-4 whitespace-nowrap">
+                                    <span class="inline-flex rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-semibold text-navy-900">月結 + 季/年獎</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 一句話總結強調區塊 -->
+            <div class="mt-6 rounded-2xl bg-gradient-to-r from-teal-600 to-navy-800 p-6 sm:p-7 text-white shadow-md">
+                <p class="text-xs font-semibold uppercase tracking-widest text-teal-200 mb-2">一句話總結</p>
+                <p class="text-base sm:text-lg font-medium leading-relaxed">
+                    <span class="font-bold text-teal-200">分享</span>賺的是「自己的勞務錢」，
+                    <span class="font-bold text-sky-200">建構</span>賺的是「小組的業績錢」，
+                    <span class="font-bold text-amber-200">領導</span>賺的是「教會別人後的倍增錢」。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾聲明 -->
+    <footer class="mt-10 border-t border-slate-200 bg-white">
+        <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 text-center">
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                免責聲明：本頁僅作制度核心概念與視覺化教學演示，不構成任何收益保證；實際獎金百分比、各級考核門檻與發放細則，以美商如新台灣官方最新公告的 Velocity 業務政策為準。
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 三大核心階段詳細資料
+        const stageData = {
+            1: {
+                title: '1. 分享 Share（品牌會員）',
+                badge: '入門階段・日結',
+                badgeClass: 'bg-teal-100 text-teal-800',
+                accentBorder: 'border-teal-500',
+                metaphor: '就像「兼職推薦好物」，不用囤貨、門檻低，單純分享你喜歡的產品。',
+                audience: '剛加入的新手、想先體驗產品或兼職賺取零用錢的推廣者。',
+                income: '分享獎金：直接推薦客戶向公司下單購買產品即可獲得。',
+                frequency: '日結（最快看到現金回饋）',
+                milestone: '當你累積穩定客戶與推薦經驗後，即可申請並完成「品牌代表 (BR)」考核，進入第二階段「建構」。'
+            },
+            2: {
+                title: '2. 建構 Build（品牌代表 BR）',
+                badge: '進階階段・週結',
+                badgeClass: 'bg-sky-100 text-sky-800',
+                accentBorder: 'border-sky-500',
+                metaphor: '就像「自己開一間店」，不再只是單次推薦，而是穩定經營自己與小組的客群。',
+                audience: '已完成 BR 考核、想要穩定累積銷售業績與放大收入比例的經營者。',
+                income: '建構獎金：累積個人與小組業績，每 500 分算 1 個「建構業績區塊」，區塊越多、獎金百分比越高。',
+                frequency: '週結（收入開始有倍增感）',
+                milestone: '把自己做起來的方法教給夥伴，當你成功培養至少 1 位下線也成為「品牌代表 (BR)」，就會進入第三階段「領導」。'
+            },
+            3: {
+                title: '3. 領導 Lead（品牌大使 BA）',
+                badge: '高階階段・月結',
+                badgeClass: 'bg-slate-200 text-navy-900',
+                accentBorder: 'border-navy-800',
+                metaphor: '就像「開放加盟當總部」，幫夥伴也開出獨立的店，從整個體系的成長中獲得報酬。',
+                audience: '已經具備實戰經驗、樂於培養團隊與複製成功模式的領導者。',
+                income: '領導獎金：依你所培養的「領導力團隊」整體業績計算。',
+                frequency: '月結（另有季 / 年度獎勵與旅遊機會）',
+                milestone: '持續協助更多夥伴獨立成為品牌代表 (BR)，擴展領導力團隊深度與廣度，打造長期穩定的事業體系。'
+            }
+        };
+
+        /**
+         * 階梯制建構區塊示範百分比（依序對應第 1 到第 16 區塊）
+         * @param {number} blockIndex 從 1 開始的區塊編號
+         * @returns {number} 示範比例（例如 0.05 代表 5%）
+         */
+        function getBuildBlockRate(blockIndex) {
+            if (blockIndex <= 1) return 0.05;
+            if (blockIndex <= 2) return 0.07;
+            if (blockIndex <= 3) return 0.08;
+            if (blockIndex <= 4) return 0.10;
+            if (blockIndex <= 6) return 0.15;
+            if (blockIndex <= 8) return 0.25;
+            if (blockIndex <= 12) return 0.30;
+            return 0.35;
+        }
+
+        /**
+         * 切換三大核心階段卡片與詳細面板
+         * @param {number} stageId 1, 2 或 3
+         */
+        function selectStage(stageId) {
+            for (let i = 1; i <= 3; i++) {
+                const card = document.getElementById(`stage-card-${i}`);
+                if (i === stageId) {
+                    card.className = `stage-card group relative flex flex-col items-start text-left rounded-2xl p-6 transition-all duration-200 border-2 bg-white ${stageData[i].accentBorder} shadow-lg shadow-slate-900/5 focus:outline-none`;
+                } else {
+                    card.className = 'stage-card group relative flex flex-col items-start text-left rounded-2xl p-6 transition-all duration-200 border-2 bg-white border-slate-200 hover:border-teal-300 shadow-sm focus:outline-none opacity-85 hover:opacity-100';
+                }
+            }
+
+            const data = stageData[stageId];
+            const panel = document.getElementById('stage-detail-panel');
+            panel.classList.remove('animate-panel');
+            void panel.offsetWidth;
+
+            panel.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+                    <h3 class="text-xl font-bold text-navy-900">${data.title}</h3>
+                    <span class="self-start sm:self-auto rounded-full px-3.5 py-1 text-xs font-semibold ${data.badgeClass}">${data.badge}</span>
+                </div>
+                <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="rounded-xl bg-slate-50 p-4 border border-slate-100">
+                        <p class="text-xs font-bold text-teal-700 mb-1">核心比喻</p>
+                        <p class="text-sm text-slate-700 leading-relaxed">${data.metaphor}</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-4 border border-slate-100">
+                        <p class="text-xs font-bold text-teal-700 mb-1">適合對象</p>
+                        <p class="text-sm text-slate-700 leading-relaxed">${data.audience}</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-4 border border-slate-100">
+                        <p class="text-xs font-bold text-sky-700 mb-1">收入來源與頻率</p>
+                        <p class="text-sm text-slate-700 leading-relaxed">${data.income}</p>
+                        <p class="mt-1.5 text-xs font-semibold text-navy-900">領取頻率：${data.frequency}</p>
+                    </div>
+                    <div class="rounded-xl bg-teal-50/60 p-4 border border-teal-100">
+                        <p class="text-xs font-bold text-navy-900 mb-1">關鍵轉折點（下一步）</p>
+                        <p class="text-sm text-slate-700 leading-relaxed">${data.milestone}</p>
+                    </div>
+                </div>
+            `;
+            panel.classList.add('animate-panel');
+        }
+
+        /**
+         * 由「進階流程與角色模擬器」同步到「收入模擬器」並重新渲染
+         */
+        function syncFromRoleSimulator() {
+            const sv = parseInt(document.getElementById('sim-sv').value, 10);
+            const blocks = Math.floor(sv / 500);
+            const partners = parseInt(document.getElementById('sim-partners').value, 10);
+
+            document.getElementById('inc-blocks').value = blocks;
+            document.getElementById('inc-br-count').value = partners;
+
+            updateRoleSimulatorUI();
+            updateIncomeCalculator();
+        }
+
+        /**
+         * 由「收入模擬器」的建構區塊滑桿反向同步角色模擬器
+         */
+        function syncBlocksToRoleAndCalc() {
+            const blocks = parseInt(document.getElementById('inc-blocks').value, 10);
+            document.getElementById('sim-sv').value = blocks * 500;
+            updateRoleSimulatorUI();
+            updateIncomeCalculator();
+        }
+
+        /**
+         * 由「收入模擬器」的直屬 BR 人數反向同步角色模擬器
+         */
+        function syncPartnersToRoleAndCalc() {
+            const partners = parseInt(document.getElementById('inc-br-count').value, 10);
+            document.getElementById('sim-partners').value = partners;
+            updateRoleSimulatorUI();
+            updateIncomeCalculator();
+        }
+
+        /**
+         * 更新區塊二：進階流程與角色模擬器 UI
+         */
+        function updateRoleSimulatorUI() {
+            const isBR = document.getElementById('sim-br').checked;
+            const sv = parseInt(document.getElementById('sim-sv').value, 10);
+            const blocks = Math.floor(sv / 500);
+            const partners = parseInt(document.getElementById('sim-partners').value, 10);
+
+            document.getElementById('val-sv').textContent = `${sv.toLocaleString()} SV (${blocks} 區塊)`;
+            document.getElementById('val-partners').textContent = `${partners} 位`;
+
+            document.getElementById('sv-control-wrap').style.opacity = isBR ? '1' : '0.55';
+            document.getElementById('leader-control-wrap').style.opacity = isBR ? '1' : '0.55';
+
+            let currentStage = 1;
+            if (isBR && partners >= 1) {
+                currentStage = 3;
+            } else if (isBR) {
+                currentStage = 2;
+            }
+
+            const badge = document.getElementById('sim-stage-badge');
+            const roleText = document.getElementById('sim-role-text');
+            const desc = document.getElementById('sim-desc');
+            const progressBar = document.getElementById('sim-progress-bar');
+
+            const label1 = document.getElementById('step-label-1');
+            const label2 = document.getElementById('step-label-2');
+            const label3 = document.getElementById('step-label-3');
+
+            if (currentStage === 1) {
+                badge.textContent = '1. 分享 Share';
+                badge.className = 'inline-flex items-center rounded-full px-3.5 py-1 text-sm font-bold bg-teal-100 text-teal-800';
+                roleText.textContent = '品牌會員';
+                desc.textContent = '目前為入門「分享」階段，透過直接推薦即可賺取日結分享獎金。開啟 BR 考核開關即可解鎖「建構」與「領導」！';
+                progressBar.style.width = '33%';
+                label1.className = 'text-teal-700 font-bold';
+                label2.className = 'text-slate-400';
+                label3.className = 'text-slate-400';
+            } else if (currentStage === 2) {
+                badge.textContent = '2. 建構 Build';
+                badge.className = 'inline-flex items-center rounded-full px-3.5 py-1 text-sm font-bold bg-sky-100 text-sky-800';
+                roleText.textContent = '品牌代表 (BR)';
+                desc.textContent = `已完成 BR 考核！目前累積 ${sv.toLocaleString()} SV（${blocks} 個建構區塊），可領取週結建構獎金。培養至少 1 位 BR 夥伴即可晉升「領導」！`;
+                progressBar.style.width = '66%';
+                label1.className = 'text-teal-700';
+                label2.className = 'text-sky-700 font-bold';
+                label3.className = 'text-slate-400';
+            } else {
+                badge.textContent = '3. 領導 Lead';
+                badge.className = 'inline-flex items-center rounded-full px-3.5 py-1 text-sm font-bold bg-navy-900 text-white';
+                roleText.textContent = '品牌大使 (BA)';
+                desc.textContent = `你已成功培養 ${partners} 位獨立品牌代表 (BR)！同時享有日結分享、週結建構與月結團隊「領導獎金」。`;
+                progressBar.style.width = '100%';
+                label1.className = 'text-teal-700';
+                label2.className = 'text-sky-700';
+                label3.className = 'text-navy-900 font-bold';
+            }
+
+            // 500 分業績積木視覺化
+            const blocksGrid = document.getElementById('sim-blocks-grid');
+            const blocksHint = document.getElementById('sim-blocks-hint');
+            blocksGrid.innerHTML = '';
+
+            if (!isBR) {
+                blocksHint.textContent = '完成 BR 考核後啟用';
+                blocksGrid.innerHTML = '<span class="text-xs text-slate-400 self-center">尚未開啟 BR 考核，業績區塊暫未計算建構獎金。</span>';
+            } else if (blocks === 0) {
+                blocksHint.textContent = '0 SV';
+                blocksGrid.innerHTML = '<span class="text-xs text-slate-400 self-center">拖曳上方 SV 滑桿增加 500 分業績積木！</span>';
+            } else {
+                blocksHint.textContent = `共 ${sv.toLocaleString()} SV`;
+                for (let i = 0; i < blocks; i++) {
+                    const div = document.createElement('div');
+                    let colorClass = 'bg-teal-400 text-white';
+                    if (i >= 4 && i < 8) colorClass = 'bg-teal-600 text-white';
+                    if (i >= 8 && i < 12) colorClass = 'bg-sky-600 text-white';
+                    if (i >= 12) colorClass = 'bg-navy-800 text-white';
+
+                    div.className = `block-item h-7 w-7 sm:h-8 sm:w-8 rounded-lg ${colorClass} flex items-center justify-center text-[10px] font-bold shadow-sm`;
+                    div.style.animationDelay = `${i * 20}ms`;
+                    div.title = `第 ${i + 1} 個區塊 (500 SV・示範 ${Math.round(getBuildBlockRate(i + 1) * 100)}%)`;
+                    div.textContent = i + 1;
+                    blocksGrid.appendChild(div);
+                }
+            }
+
+            // 已解鎖獎金徽章
+            const bonusShare = document.getElementById('bonus-share');
+            const bonusBuild = document.getElementById('bonus-build');
+            const bonusLead = document.getElementById('bonus-lead');
+
+            bonusShare.className = 'rounded-xl p-2.5 text-center border-2 border-teal-500 bg-teal-50 text-teal-800 transition-all duration-200';
+
+            if (isBR && blocks > 0) {
+                bonusBuild.className = 'rounded-xl p-2.5 text-center border-2 border-sky-500 bg-sky-50 text-sky-800 transition-all duration-200';
+            } else {
+                bonusBuild.className = 'rounded-xl p-2.5 text-center border border-slate-200 bg-white text-slate-400 transition-all duration-200';
+            }
+
+            if (isBR && partners >= 1) {
+                bonusLead.className = 'rounded-xl p-2.5 text-center border-2 border-navy-800 bg-navy-800 text-white transition-all duration-200 shadow-sm';
+            } else {
+                bonusLead.className = 'rounded-xl p-2.5 text-center border border-slate-200 bg-white text-slate-400 transition-all duration-200';
+            }
+        }
+
+        /**
+         * 更新區塊三：模擬收入計算機 UI 與數值
+         */
+        function updateIncomeCalculator() {
+            const isBR = document.getElementById('sim-br').checked;
+
+            // 階段 1：分享獎金參數
+            const sales = parseInt(document.getElementById('inc-sales').value, 10);
+            const shareRate = parseFloat(document.getElementById('inc-share-rate').value);
+
+            // 階段 2：建構獎金參數
+            const blocks = parseInt(document.getElementById('inc-blocks').value, 10);
+            const fx = parseInt(document.getElementById('inc-fx').value, 10);
+
+            // 階段 3：領導獎金參數
+            const brCount = parseInt(document.getElementById('inc-br-count').value, 10);
+            const teamSv = parseInt(document.getElementById('inc-team-sv').value, 10);
+            const leadRate = parseFloat(document.getElementById('inc-lead-rate').value);
+
+            // 更新數值標籤
+            document.getElementById('val-inc-sales').textContent = `NT$ ${sales.toLocaleString()}`;
+            document.getElementById('val-inc-share-rate').textContent = `${shareRate}%`;
+            document.getElementById('val-inc-blocks').textContent = `${blocks} 區塊`;
+            document.getElementById('val-inc-fx').textContent = `NT$ ${fx}`;
+            document.getElementById('inc-fx-badge').textContent = `1 SV ≈ NT$ ${fx}`;
+            document.getElementById('val-inc-br-count').textContent = `${brCount} 人`;
+            document.getElementById('val-inc-team-sv').textContent = `${teamSv.toLocaleString()} SV`;
+            document.getElementById('val-inc-lead-rate').textContent = `${leadRate}%`;
+
+            // 計算分享獎金
+            const shareIncome = Math.round(sales * (shareRate / 100));
+
+            // 計算建構獎金（僅在開啟 BR 資格時生效）
+            let buildIncome = 0;
+            const buildCard = document.getElementById('inc-card-build');
+            const brStatusBadge = document.getElementById('badge-br-status');
+
+            if (isBR) {
+                buildCard.style.opacity = '1';
+                brStatusBadge.textContent = '已啟用 BR';
+                brStatusBadge.className = 'rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-semibold text-sky-800';
+                for (let i = 1; i <= blocks; i++) {
+                    buildIncome += 500 * fx * getBuildBlockRate(i);
+                }
+                buildIncome = Math.round(buildIncome);
+            } else {
+                buildCard.style.opacity = '0.6';
+                brStatusBadge.textContent = '需開啟 BR';
+                brStatusBadge.className = 'rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600';
+            }
+
+            // 計算領導獎金（需 BR 資格且至少培養 1 位 BR）
+            let leadIncome = 0;
+            const leadCard = document.getElementById('inc-card-lead');
+            const leadStatusBadge = document.getElementById('badge-lead-status');
+
+            if (isBR && brCount >= 1) {
+                leadCard.style.opacity = '1';
+                leadStatusBadge.textContent = '已解鎖';
+                leadStatusBadge.className = 'rounded-full bg-navy-900 px-2.5 py-0.5 text-[11px] font-semibold text-white';
+                leadIncome = Math.round(brCount * teamSv * fx * (leadRate / 100));
+            } else {
+                leadCard.style.opacity = '0.6';
+                leadStatusBadge.textContent = isBR ? '需培養 ≥1 位 BR' : '需開啟 BR';
+                leadStatusBadge.className = 'rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600';
+            }
+
+            const totalIncome = shareIncome + buildIncome + leadIncome;
+
+            // 更新明細卡片與總計
+            document.getElementById('inc-total-display').textContent = `NT$ ${totalIncome.toLocaleString()}`;
+            document.getElementById('card-share-amt').textContent = `NT$ ${shareIncome.toLocaleString()}`;
+            document.getElementById('card-build-amt').textContent = `NT$ ${buildIncome.toLocaleString()}`;
+            document.getElementById('card-build-sub').textContent = isBR ? `週結・共 ${blocks} 區塊` : '週結・需開啟 BR 資格';
+            document.getElementById('card-lead-amt').textContent = `NT$ ${leadIncome.toLocaleString()}`;
+            document.getElementById('card-total-amt').textContent = `NT$ ${totalIncome.toLocaleString()}`;
+
+            // 更新結構占比橫向長條圖
+            const pctShare = totalIncome > 0 ? Math.round((shareIncome / totalIncome) * 100) : 0;
+            const pctBuild = totalIncome > 0 ? Math.round((buildIncome / totalIncome) * 100) : 0;
+            const pctLead = totalIncome > 0 ? Math.max(0, 100 - pctShare - pctBuild) : 0;
+
+            document.getElementById('bar-share').style.width = `${pctShare}%`;
+            document.getElementById('bar-build').style.width = `${pctBuild}%`;
+            document.getElementById('bar-lead').style.width = `${pctLead}%`;
+
+            document.getElementById('pct-share').textContent = `${pctShare}%`;
+            document.getElementById('pct-build').textContent = `${pctBuild}%`;
+            document.getElementById('pct-lead').textContent = `${pctLead}%`;
+        }
+
+        /**
+         * 一鍵套用常見情境
+         * @param {'starter' | 'br' | 'ba'} preset
+         */
+        function applyScenario(preset) {
+            const btnMap = {
+                starter: document.getElementById('btn-scenario-starter'),
+                br: document.getElementById('btn-scenario-br'),
+                ba: document.getElementById('btn-scenario-ba')
+            };
+
+            Object.keys(btnMap).forEach((key) => {
+                if (key === preset) {
+                    btnMap[key].className = 'scenario-btn rounded-xl px-3.5 py-2 text-xs font-bold bg-white text-teal-800 border border-white shadow-sm transition-all';
+                } else {
+                    btnMap[key].className = 'scenario-btn rounded-xl px-3.5 py-2 text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-all';
+                }
+            });
+
+            if (preset === 'starter') {
+                // 新手兼職分享：未開 BR
+                document.getElementById('sim-br').checked = false;
+                document.getElementById('inc-sales').value = 30000;
+                document.getElementById('inc-share-rate').value = 10;
+                document.getElementById('sim-sv').value = 1000;
+                document.getElementById('inc-blocks').value = 2;
+                document.getElementById('sim-partners').value = 0;
+                document.getElementById('inc-br-count').value = 0;
+            } else if (preset === 'br') {
+                // 全職經營 BR 小組
+                document.getElementById('sim-br').checked = true;
+                document.getElementById('inc-sales').value = 60000;
+                document.getElementById('inc-share-rate').value = 10;
+                document.getElementById('sim-sv').value = 4000;
+                document.getElementById('inc-blocks').value = 8;
+                document.getElementById('sim-partners').value = 0;
+                document.getElementById('inc-br-count').value = 0;
+            } else if (preset === 'ba') {
+                // 穩定帶隊 BA 領袖
+                document.getElementById('sim-br').checked = true;
+                document.getElementById('inc-sales').value = 80000;
+                document.getElementById('inc-share-rate').value = 12;
+                document.getElementById('sim-sv').value = 6000;
+                document.getElementById('inc-blocks').value = 12;
+                document.getElementById('sim-partners').value = 4;
+                document.getElementById('inc-br-count').value = 4;
+                document.getElementById('inc-team-sv').value = 3500;
+                document.getElementById('inc-lead-rate').value = 5;
+            }
+
+            updateRoleSimulatorUI();
+            updateIncomeCalculator();
+        }
+
+        // 初始化頁面狀態（預設套用「全職經營 BR 小組」方便一眼看懂積木與收入結構）
+        window.addEventListener('DOMContentLoaded', () => {
+            selectStage(1);
+            applyScenario('br');
+        });
+    </script>
+</body>
+</html>
